@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>Get Information Of Country</h1>
+
+    <input type="text" id="movieInput" placeholder="Enter Country name">
+    <button onclick="handleSubmit()" id="searchBtn">Search</button>
+
+    <div >
+        <h4 id="result1"></h4>
+        <h4 id="result2"></h4>
+        <h4 id="result3"></h4>
+        
+    </div>
+    
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script>
+        const apiKey = "24b073de";
+
+        const inputValue = document.querySelector("#movieInput")
+        const myResult = document.querySelector("#result1").innerText
+        console.log(myResult)
+        const handleSubmit = () => {
+            console.log("Country name = ", inputValue.value)
+
+
+
+            axios.get(`https://restcountries.com/v3.1/name/${inputValue.value}`)
+               
+                .then(function (response) {
+                    
+                    console.log(response.data)
+                    document.getElementById('result1').innerText = `Capital : ${response.data[0].capital[0]}`
+                    document.getElementById('result2').innerText = `Currency: ${response.data[0].currencies.name}`
+                    document.getElementById('result3').innerText = `Continent : ${response.data[0].continents[0]}`
+                    
+
+                })
+                .catch(function (error) {
+                    // handle error
+
+
+                })
+
+            }
+            
+            handleSubmit()
+
+
+    </script>
+</body>
+
+</html>
